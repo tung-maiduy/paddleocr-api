@@ -1,0 +1,17 @@
+services:
+  paddleocr:
+    build: .
+    container_name: paddleocr-api # Custom container name
+    image: tungduymai/paddleocr-api:1.0.0 # Customized Image Name & Label
+    environment:
+      - TZ=Asia/Ho_Chi_Minh
+      - OCR_LANGUAGE=ch
+      - OCR_VERSION=PP-OCRv5
+    ports:
+      - "8000:8000" # Exposed service port, 8000 is FastAPI’s default, no need to change
+    volumes:
+      - paddleocr_data:/root/.paddlex  # Persistent storage for OCR models
+    restart: unless-stopped
+volumes:
+  paddleocr_data:
+    driver: local
