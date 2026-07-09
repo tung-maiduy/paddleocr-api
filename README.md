@@ -15,13 +15,11 @@ A simple way to deploy `PaddleOCR` based on `FastAPI`.
 1. Copy the project to the deployment path
 
    ```shell
-   git clone https://github.com/tungduymai/paddleocr-api.git
+   git clone <repository-url>
    ```
 
-   > *The main branch is the most recent version of PaddleOCR supported by the project. To install a specific version,
-   clone the branch with the corresponding version number.*
-
 2. (Optional) Create new virtual environment to avoid dependency conflicts
+
 3. Install required dependencies
 
    ```shell
@@ -42,16 +40,13 @@ installed.
 1. Copy the project to the deployment path
 
    ```shell
-   git clone https://github.com/tungduymai/paddleocr-api.git
+   git clone <repository-url>
    ```
-
-   > *The main branch is the most recent version of PaddleOCR supported by the project. To install a specific version,
-   clone the branch with the corresponding version number.*
 
 2. Building a Docker Image
 
    ```shell
-   docker build -t tungduymai/paddleocr-api:<your_tag> .
+   docker build -t <image_name>:<image_tag> .
    ```
 
 3. Edit `docker-compose.yml`
@@ -60,8 +55,9 @@ installed.
    services:
 
      paddleocr:
+       build: .
        container_name: paddleocr-api # Custom Container Name
-       image: tungduymai/paddleocr-api:<your_tag> # Customized Image Name & Label in Step 2
+       image: <image_name>:<image_tag> # Customized Image Name & Tag in Step 2
        environment:
          - TZ=Asia/Ho_Chi_Minh
          - OCR_LANGUAGE=vi # support 110 languages. refer to https://github.com/PaddlePaddle/PaddleOCR/blob/main/docs/version3.x/algorithm/PP-OCRv5/PP-OCRv5_multi_languages.en.md#4-supported-languages-and-abbreviations
